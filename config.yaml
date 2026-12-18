@@ -1,0 +1,11 @@
+app:
+  log_level: ${LOG_LEVEL:-INFO}
+  output_dir: ${OUTPUT_DIR:-output}
+  port: ${PORT:-8765}
+  cloudstation_root: ${CLOUDSTATION_ROOT}
+flows:
+  slideshow:
+    gap_seconds: 10
+    photos_per_slide: 4
+    allow_icloud_download: false
+    image_timeout_seconds: 120

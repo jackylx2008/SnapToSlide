@@ -1,0 +1,15 @@
+.venv/
+.conda/
+.vscode/
+__pycache__/
+*.py[cod]
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+common.env
+*.env
+output/
+logs/
+.runtime/
+*.pptx

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="session-token" content="SESSION_TOKEN">
+  <title>SnapToSlide · 照片时光</title><link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="/">▧ <span>SnapToSlide</span></a><span class="local"><i></i> 本地照片工作台</span></header>
+<main>
+  <section class="intro"><p class="eyebrow">FROM MOMENTS TO STORIES</p><h1>让照片，<br>讲述一段时光。</h1><p>选择一段时间，将相邻的瞬间归为一组，<br>自动整理成一份属于你的演示文稿。</p><div class="privacy">照片在本机处理 · 图库内容保持原样</div></section>
+  <section class="workspace">
+    <form id="controls" class="panel">
+      <div class="panel-title"><span class="step">01</span><h2>选择你的时光</h2></div>
+      <div class="photo-access"><strong>首次使用，先允许照片访问</strong><p class="hint">点击请求权限后，在系统弹窗中允许「SnapToSlide Photos」。若已拒绝，在照片权限设置中修改；这里无需添加 Python 文件。</p><div class="actions"><button id="authorize" class="secondary" type="button">请求照片权限</button><button id="photo-settings" class="secondary" type="button">打开照片权限设置</button></div></div>
+      <div class="fields"><label>开始时间<input id="start" type="datetime-local" required></label><label>结束时间<input id="end" type="datetime-local" required></label></div>
+      <p class="hint">使用本机时区，包含开始时间，不包含结束时间。</p>
+      <div class="fields settings"><label>分组间隔 <span>秒</span><input id="gap" type="number" min="0.01" max="31536000" step="0.01" value="10" required></label><label>每页照片数<select id="capacity"><option value="1">1 张 · 单张展示</option><option value="2">2 张 · 并排</option><option value="4" selected>4 张 · 四宫格</option><option value="6">6 张 · 六宫格</option><option value="9">9 张 · 九宫格</option></select></label></div>
+      <p class="hint">相邻照片时间差超过间隔时新建一组；等于间隔时仍在同组。每组从新页开始，照片较多时自动分页。</p>
+      <label class="checkbox"><input id="cloud" type="checkbox"><span>允许从 iCloud 下载尚未保存在本机的照片</span></label>
+      <div class="actions"><button id="scan" type="submit" class="primary" disabled>读取照片并预览分组 <span>→</span></button><button id="cancel" class="secondary" type="button" hidden>取消任务</button></div>
+    </form>
+    <section class="panel result-panel">
+      <div class="panel-title"><span class="step">02</span><h2>预览与生成</h2><span id="badge" class="badge">等待开始</span></div>
+      <div id="status" role="status" aria-live="polite">选择好时间后，点击「读取照片并预览分组」。首次读取将请求系统照片权限。</div>
+      <progress id="progress" hidden></progress><div id="progress-label" class="hint"></div>
+      <div id="empty" class="empty"><div class="empty-icon">▧</div><strong>每一组，都是一段故事</strong><p>在这里查看照片数量、分组和预计页数。</p></div>
+      <div id="preview" hidden><div id="metrics" class="metrics"></div><p id="warnings" class="warning"></p><div id="groups" class="groups"></div></div>
+      <div class="export-row"><div><strong>一段时间，一份 PPT</strong><p class="hint">16:9 宽屏 · 图片保持原比例 · 包含拍摄时间</p></div><button id="export" class="primary" type="button" disabled>生成 PPT ↗</button></div>
+      <div id="download" class="download" hidden><strong id="result-title">PPT 已准备好</strong><p id="result-detail"></p><div class="actions"><button id="ppt" class="primary" type="button">下载 PPT</button><button id="report" class="secondary" type="button">下载处理报告</button></div></div>
+    </section>
+  </section>
+</main>
+<footer>SNAPTOSLIDE <span>把散落的瞬间，留在同一份故事里。</span></footer>
+</body></html>
